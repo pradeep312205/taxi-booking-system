@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booking History | Taxi Booking System</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#f4f6f9;
+}
+
+/* Header */
+
+header{
+background:#1f2937;
+color:#fff;
+padding:18px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+header h2{
+font-size:28px;
+}
+
+header a{
+color:white;
+text-decoration:none;
+font-size:16px;
+}
+
+header a:hover{
+color:#ffd700;
+}
+
+/* Container */
+
+.container{
+width:95%;
+margin:30px auto;
+background:#fff;
+padding:25px;
+border-radius:12px;
+box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+
+.container h2{
+margin-bottom:20px;
+color:#1f2937;
+}
+
+/* Search */
+
+.search-box{
+margin-bottom:20px;
+}
+
+.search-box input{
+width:100%;
+padding:12px;
+font-size:16px;
+border:1px solid #ccc;
+border-radius:8px;
+}
+
+/* Table */
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th{
+background:#2563eb;
+color:white;
+padding:14px;
+}
+
+td{
+padding:12px;
+text-align:center;
+border-bottom:1px solid #ddd;
+}
+
+tr:hover{
+background:#f1f5f9;
+}
+
+/* Status */
+
+.completed{
+color:green;
+font-weight:bold;
+}
+
+.pending{
+color:#ff9800;
+font-weight:bold;
+}
+
+.cancelled{
+color:red;
+font-weight:bold;
+}
+
+/* Buttons */
+
+.btn{
+padding:8px 14px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+color:white;
+margin:2px;
+}
+
+.view{
+background:#17a2b8;
+}
+
+.print{
+background:#28a745;
+}
+
+.delete{
+background:#dc3545;
+}
+
+/* Footer */
+
+footer{
+margin-top:30px;
+background:#1f2937;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+@media(max-width:768px){
+
+table{
+display:block;
+overflow-x:auto;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h2>
+<i class="fas fa-history"></i>
+Booking History
+</h2>
+
+<a href="dashboard.html">
+<i class="fas fa-arrow-left"></i>
+Back to Dashboard
+</a>
+
+</header>
+
+<div class="container">
+
+<h2>Customer Booking Records</h2>
+
+<div class="search-box">
+
+<input
+type="text"
+id="search"
+placeholder="Search Customer..."
+onkeyup="searchBooking()">
+
+</div>
+
+<table id="bookingTable">
+
+<tr>
+
+<th>Booking ID</th>
+
+<th>Customer</th>
+
+<th>Driver</th>
+
+<th>Taxi No</th>
+
+<th>Pickup</th>
+
+<th>Drop</th>
+
+<th>Fare</th>
+
+<th>Date</th>
+
+<th>Status</th>
+
+<th>Action</th>
+
+</tr>
+
+<tr>
+
+<td>B001</td>
+
+<td>Rahul</td>
+
+<td>Ravi Kumar</td>
+
+<td>TN69AB1234</td>
+
+<td>Chennai</td>
+
+<td>Airport</td>
+
+<td>₹450</td>
+
+<td>26-06-2026</td>
+
+<td class="completed">Completed</td>
+
+<td>
+
+<button class="btn view" onclick="viewBooking()">View</button>
+
+<button class="btn print" onclick="printBooking()">Print</button>
+
+<button class="btn delete" onclick="deleteBooking()">Delete</button>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>B002</td>
+
+<td>Arun</td>
+
+<td>Vijay</td>
+
+<td>TN38CD5678</td>
+
+<td>Madurai</td>
+
+<td>Dindigul</td>
+
+<td>₹620</td>
+
+<td>26-06-2026</td>
+
+<td class="pending">Pending</td>
+
+<td>
+
+<button class="btn view" onclick="viewBooking()">View</button>
+
+<button class="btn print" onclick="printBooking()">Print</button>
+
+<button class="btn delete" onclick="deleteBooking()">Delete</button>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>B003</td>
+
+<td>Pradeep</td>
+
+<td>Suresh</td>
+
+<td>TN59EF9087</td>
+
+<td>Coimbatore</td>
+
+<td>Erode</td>
+
+<td>₹780</td>
+
+<td>25-06-2026</td>
+
+<td class="completed">Completed</td>
+
+<td>
+
+<button class="btn view" onclick="viewBooking()">View</button>
+
+<button class="btn print" onclick="printBooking()">Print</button>
+
+<button class="btn delete" onclick="deleteBooking()">Delete</button>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>B004</td>
+
+<td>Karthik</td>
+
+<td>Arun</td>
+
+<td>TN72GH2234</td>
+
+<td>Tirunelveli</td>
+
+<td>Tuticorin</td>
+
+<td>₹350</td>
+
+<td>24-06-2026</td>
+
+<td class="cancelled">Cancelled</td>
+
+<td>
+
+<button class="btn view" onclick="viewBooking()">View</button>
+
+<button class="btn print" onclick="printBooking()">Print</button>
+
+<button class="btn delete" onclick="deleteBooking()">Delete</button>
+
+</td>
+
+</tr>
+
+</table>
+
+</div>
+
+<footer>
+
+<p>© 2026 Taxi Booking System | Booking History</p>
+
+</footer>
+
+<script>
+
+function viewBooking(){
+
+alert("Booking Details Viewed Successfully.");
+
+}
+
+function printBooking(){
+
+window.print();
+
+}
+
+function deleteBooking(){
+
+if(confirm("Delete this booking?")){
+
+alert("Booking Deleted Successfully.");
+
+}
+
+}
+
+function searchBooking(){
+
+let input=document.getElementById("search").value.toUpperCase();
+
+let table=document.getElementById("bookingTable");
+
+let tr=table.getElementsByTagName("tr");
+
+for(let i=1;i<tr.length;i++){
+
+let td=tr[i].getElementsByTagName("td")[1];
+
+if(td){
+
+let txt=td.textContent||td.innerText;
+
+tr[i].style.display=txt.toUpperCase().indexOf(input)>-1?"":"none";
+
+}
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium Dashboard - Taxi Booking System</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}
+body{display:flex;background:#eef2f7}
+.sidebar{width:250px;background:#111827;color:#fff;height:100vh;position:fixed}
+.logo{padding:22px;text-align:center;font-size:24px;font-weight:700;background:#0b1220}
+.logo i{color:gold}
+.sidebar a{display:block;color:#fff;text-decoration:none;padding:15px 22px;transition:.3s}
+.sidebar a:hover{background:#1f2937;padding-left:30px}
+.main{margin-left:250px;width:100%}
+.top{background:#fff;padding:18px 30px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.top input{padding:10px 15px;width:260px;border:1px solid #ddd;border-radius:8px}
+.hero{margin:25px;background:linear-gradient(135deg,#2563eb,#0ea5e9);color:#fff;padding:35px;border-radius:18px;display:flex;justify-content:space-between;align-items:center}
+.hero h1{font-size:34px}
+.hero p{margin-top:10px}
+.hero a{background:#fff;color:#2563eb;text-decoration:none;padding:12px 22px;border-radius:8px;font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;padding:0 25px 25px}
+.card{background:#fff;border-radius:15px;padding:25px;box-shadow:0 6px 18px rgba(0,0,0,.08);transition:.3s}
+.card:hover{transform:translateY(-8px)}
+.card i{font-size:38px;color:#2563eb}
+.card h2{margin:15px 0 5px}
+.section{padding:0 25px 25px}
+.table{background:#fff;border-radius:15px;padding:20px;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+table{width:100%;border-collapse:collapse}
+th{background:#2563eb;color:#fff;padding:12px}
+td{padding:12px;border-bottom:1px solid #eee;text-align:center}
+.status{padding:4px 10px;border-radius:20px;color:#fff}
+.done{background:#16a34a}.pending{background:#f59e0b}
+.actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:15px;margin-top:20px}
+.actions a{text-decoration:none;background:#2563eb;color:#fff;padding:14px;border-radius:10px;text-align:center}
+footer{text-align:center;padding:20px;color:#666}
+@media(max-width:768px){.sidebar{position:relative;width:100%;height:auto}.main{margin-left:0}.hero{flex-direction:column;gap:20px}}
+</style>
+</head>
+<body>
+<div class="sidebar">
+<div class="logo"><i class="fas fa-taxi"></i> Taxi Admin</div>
+<a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a>
+<a href="register-taxi.html"><i class="fas fa-car"></i> Register Taxi</a>
+<a href="taxi-list.html"><i class="fas fa-list"></i> Taxi List</a>
+<a href="book-taxi.html"><i class="fas fa-calendar-check"></i> Book Taxi</a>
+<a href="booking-history.html"><i class="fas fa-history"></i> Booking History</a>
+<a href="drivers.html"><i class="fas fa-user"></i> Drivers</a>
+<a href="earnings.html"><i class="fas fa-wallet"></i> Earnings</a>
+<a href="reports.html"><i class="fas fa-chart-line"></i> Reports</a>
+<a href="profile.html"><i class="fas fa-id-badge"></i> Profile</a>
+<a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+<a href="login.html"><i class="fas fa-sign-out-alt"></i> Logout</a>
+</div>
+
+<div class="main">
+<div class="top">
+<input placeholder="Search...">
+<div><i class="fas fa-user-circle"></i> Administrator</div>
+</div>
+
+<div class="hero">
+<div>
+<h1>Welcome Back, Admin 👋</h1>
+<p>Manage taxis, bookings, drivers and reports from one place.</p>
+</div>
+<a href="book-taxi.html">Book Taxi</a>
+</div>
+
+<div class="cards">
+<div class="card"><i class="fas fa-car"></i><h2>120</h2><p>Total Taxis</p></div>
+<div class="card"><i class="fas fa-users"></i><h2>540</h2><p>Customers</p></div>
+<div class="card"><i class="fas fa-calendar-check"></i><h2>980</h2><p>Bookings</p></div>
+<div class="card"><i class="fas fa-wallet"></i><h2>₹4.5L</h2><p>Earnings</p></div>
+</div>
+
+<div class="section">
+<div class="table">
+<h2 style="margin-bottom:15px">Recent Bookings</h2>
+<table>
+<tr><th>ID</th><th>Customer</th><th>Driver</th><th>Taxi</th><th>Status</th></tr>
+<tr><td>B001</td><td>Rahul</td><td>Ravi</td><td>TN69AB1234</td><td><span class="status done">Completed</span></td></tr>
+<tr><td>B002</td><td>Arun</td><td>Vijay</td><td>TN38CD5678</td><td><span class="status pending">Pending</span></td></tr>
+<tr><td>B003</td><td>Priya</td><td>Suresh</td><td>TN72GH2234</td><td><span class="status done">Completed</span></td></tr>
+</table>
+
+<div class="actions">
+<a href="register-taxi.html">Register Taxi</a>
+<a href="taxi-list.html">Taxi List</a>
+<a href="drivers.html">Drivers</a>
+<a href="earnings.html">Earnings</a>
+<a href="reports.html">Reports</a>
+<a href="contact.html">Contact</a>
+</div>
+
+</div>
+</div>
+
+<footer>© 2026 Taxi Booking System | Premium Dashboard</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Taxi | Taxi Booking System</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#f4f6f9;
+}
+
+/* Header */
+
+header{
+background:#1f2937;
+color:white;
+padding:18px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+header h2{
+font-size:28px;
+}
+
+header a{
+color:white;
+text-decoration:none;
+font-weight:500;
+}
+
+header a:hover{
+color:gold;
+}
+
+/* Container */
+
+.container{
+width:90%;
+max-width:900px;
+margin:35px auto;
+background:white;
+padding:30px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+
+.container h2{
+text-align:center;
+margin-bottom:25px;
+color:#1f2937;
+}
+
+/* Form */
+
+.form-group{
+margin-bottom:18px;
+}
+
+label{
+display:block;
+margin-bottom:8px;
+font-weight:600;
+}
+
+input,
+select,
+textarea{
+width:100%;
+padding:12px;
+border:1px solid #ccc;
+border-radius:8px;
+font-size:15px;
+}
+
+textarea{
+height:80px;
+resize:none;
+}
+
+.buttons{
+display:flex;
+justify-content:center;
+gap:15px;
+margin-top:25px;
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-size:16px;
+transition:.3s;
+}
+
+.book{
+background:#28a745;
+color:white;
+}
+
+.book:hover{
+background:#218838;
+}
+
+.reset{
+background:#ffc107;
+}
+
+.reset:hover{
+background:#e0a800;
+}
+
+.cancel{
+background:#dc3545;
+color:white;
+}
+
+.cancel:hover{
+background:#c82333;
+}
+
+/* Summary */
+
+.summary{
+margin-top:30px;
+padding:20px;
+background:#eef6ff;
+border-left:5px solid #2563eb;
+border-radius:10px;
+display:none;
+}
+
+.summary h3{
+margin-bottom:15px;
+}
+
+/* Footer */
+
+footer{
+margin-top:30px;
+background:#1f2937;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+@media(max-width:768px){
+
+.container{
+width:95%;
+}
+
+.buttons{
+flex-direction:column;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h2><i class="fas fa-taxi"></i> Book Taxi</h2>
+
+<a href="dashboard.html">
+<i class="fas fa-arrow-left"></i> Back to Dashboard
+</a>
+
+</header>
+
+<div class="container">
+
+<h2>Taxi Booking Form</h2>
+
+<form onsubmit="return bookTaxi()">
+
+<div class="form-group">
+<label>Customer Name</label>
+<input type="text" id="customer" required>
+</div>
+
+<div class="form-group">
+<label>Mobile Number</label>
+<input type="tel" id="mobile" required>
+</div>
+
+<div class="form-group">
+<label>Select Taxi</label>
+
+<select id="taxi">
+
+<option>TN 69 AB 1234 - Ravi Kumar</option>
+<option>TN 38 CD 5678 - Arun</option>
+<option>TN 59 EF 9087 - Vijay</option>
+<option>TN 72 GH 2234 - Suresh</option>
+
+</select>
+
+</div>
+
+<div class="form-group">
+<label>Pickup Location</label>
+<input type="text" id="pickup" required>
+</div>
+
+<div class="form-group">
+<label>Drop Location</label>
+<input type="text" id="drop" required>
+</div>
+
+<div class="form-group">
+<label>Distance (KM)</label>
+<input type="number" id="distance" required>
+</div>
+
+<div class="form-group">
+<label>Date</label>
+<input type="date" required>
+</div>
+
+<div class="form-group">
+<label>Time</label>
+<input type="time" required>
+</div>
+
+<div class="form-group">
+<label>Special Request</label>
+<textarea placeholder="Enter any request..."></textarea>
+</div>
+
+<div class="buttons">
+
+<button class="book" type="submit">
+<i class="fas fa-check-circle"></i> Book Taxi
+</button>
+
+<button class="reset" type="reset">
+<i class="fas fa-redo"></i> Reset
+</button>
+
+<button class="cancel" type="button" onclick="window.location='dashboard.html'">
+<i class="fas fa-times"></i> Cancel
+</button>
+
+</div>
+
+</form>
+
+<div class="summary" id="summary">
+
+<h3>Booking Summary</h3>
+
+<p><strong>Customer :</strong> <span id="sCustomer"></span></p>
+
+<p><strong>Taxi :</strong> <span id="sTaxi"></span></p>
+
+<p><strong>Pickup :</strong> <span id="sPickup"></span></p>
+
+<p><strong>Drop :</strong> <span id="sDrop"></span></p>
+
+<p><strong>Distance :</strong> <span id="sDistance"></span> KM</p>
+
+<p><strong>Total Fare :</strong> ₹<span id="fare"></span></p>
+
+</div>
+
+</div>
+
+<footer>
+
+<p>© 2026 Taxi Booking System | Book Taxi</p>
+
+</footer>
+
+<script>
+
+function bookTaxi(){
+
+let customer=document.getElementById("customer").value;
+let taxi=document.getElementById("taxi").value;
+let pickup=document.getElementById("pickup").value;
+let drop=document.getElementById("drop").value;
+let distance=parseFloat(document.getElementById("distance").value);
+
+let totalFare=distance*18;
+
+document.getElementById("sCustomer").innerHTML=customer;
+document.getElementById("sTaxi").innerHTML=taxi;
+document.getElementById("sPickup").innerHTML=pickup;
+document.getElementById("sDrop").innerHTML=drop;
+document.getElementById("sDistance").innerHTML=distance;
+document.getElementById("fare").innerHTML=totalFare.toFixed(2);
+
+document.getElementById("summary").style.display="block";
+
+alert("Taxi Booked Successfully!");
+
+return false;
+
+}
+
+</script>
+
+</body>
+</html>
